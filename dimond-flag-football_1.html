@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimond Lynx Flag Football</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #6B1B2C;
+    --maroon-dark: #4A1020;
+    --maroon-light: #8B2238;
+    --gold: #C8992A;
+    --gold-light: #E8B840;
+    --gold-pale: #F5D98A;
+    --cream: #FBF5E8;
+    --white: #FFFFFF;
+    --gray-dark: #1A1A1A;
+    --gray-mid: #3A3A3A;
+    --gray-light: #E5E0D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--gray-dark);
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--maroon-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(200,153,42,0.04) 40px,
+        rgba(200,153,42,0.04) 41px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(200,153,42,0.04) 40px,
+        rgba(200,153,42,0.04) 41px
+      );
+  }
+
+  .hero-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(107,27,44,0.6) 0%, transparent 70%);
+  }
+
+  .hero-content { position: relative; z-index: 2; padding: 2rem; }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 18vw, 14rem);
+    line-height: 0.85;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(200,153,42,0.3);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title span { color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 4rem);
+    letter-spacing: 0.15em;
+    color: var(--gold-pale);
+    margin-top: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 120px; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 500;
+    color: rgba(251,245,232,0.7);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-nav {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+
+  .btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.25s;
+    background: transparent;
+    display: inline-block;
+  }
+
+  .btn:hover, .btn.active {
+    background: var(--gold);
+    color: var(--maroon-dark);
+  }
+
+  .btn-solid {
+    background: var(--gold);
+    color: var(--maroon-dark);
+  }
+  .btn-solid:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+  /* ── SECTION STRUCTURE ── */
+  section { padding: 5rem 2rem; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .section-divider {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  /* ── TAB NAV ── */
+  .tab-nav {
+    background: #111;
+    border-bottom: 2px solid rgba(200,153,42,0.2);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .tab-nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav-inner::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(251,245,232,0.5);
+    padding: 1.1rem 1.6rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    position: relative; top: 2px;
+  }
+
+  .tab-btn:hover { color: var(--gold-pale); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── PANEL SYSTEM ── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── SCHEDULE CARDS ── */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .day-card {
+    background: #1E1E1E;
+    border: 1px solid rgba(200,153,42,0.15);
+    border-top: 3px solid var(--gold);
+    padding: 2rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .day-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,153,42,0.4);
+  }
+
+  .day-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(200,153,42,0.2);
+    line-height: 1;
+    float: right;
+    margin-left: 1rem;
+  }
+
+  .day-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--gold-pale);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .day-focus-list {
+    list-style: none;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .day-focus-list li {
+    font-size: 0.85rem;
+    color: rgba(251,245,232,0.65);
+    padding: 0.25rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .day-focus-list li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 0.3rem;
+  }
+
+  .day-segments {
+    display: flex; flex-direction: column; gap: 0.4rem;
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1rem;
+  }
+
+  .segment {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+  }
+
+  .segment-name {
+    color: rgba(251,245,232,0.7);
+    font-weight: 500;
+  }
+
+  .segment-time {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 0.85rem;
+  }
+
+  /* ── TIMELINE (practice structure) ── */
+  .timeline {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 0;
+    max-width: 700px;
+  }
+
+  .tl-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    padding-top: 0.15rem;
+    text-align: right;
+    padding-right: 1.5rem;
+  }
+
+  .tl-body {
+    border-left: 2px solid rgba(200,153,42,0.3);
+    padding: 0 0 2rem 1.5rem;
+    position: relative;
+  }
+
+  .tl-body::before {
+    content: '';
+    position: absolute; left: -5px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .tl-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  .tl-desc {
+    font-size: 0.85rem;
+    color: rgba(251,245,232,0.55);
+    line-height: 1.6;
+  }
+
+  /* ── PASSING CONCEPTS ── */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .concept-card {
+    background: #1A1A1A;
+    border: 1px solid rgba(200,153,42,0.1);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .concept-card:hover {
+    border-color: rgba(200,153,42,0.4);
+    background: #1E1E1E;
+  }
+
+  .concept-num {
+    position: absolute; top: 0.75rem; right: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(200,153,42,0.08);
+    line-height: 1;
+  }
+
+  .concept-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .concept-alt {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: rgba(251,245,232,0.4);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .concept-key {
+    display: inline-block;
+    background: rgba(200,153,42,0.12);
+    border: 1px solid rgba(200,153,42,0.3);
+    color: var(--gold-pale);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .concept-routes {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .concept-routes li {
+    font-size: 0.82rem;
+    color: rgba(251,245,232,0.6);
+    display: flex; gap: 0.5rem;
+  }
+
+  .route-pos {
+    font-weight: 700;
+    color: var(--gold-pale);
+    width: 16px;
+    flex-shrink: 0;
+  }
+
+  .qb-read {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: rgba(251,245,232,0.45);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .qb-read span {
+    color: var(--gold);
+  }
+
+  /* ── DRILLS ── */
+  .drills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .drill-card {
+    background: #1A1A1A;
+    border-left: 3px solid var(--maroon-light);
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .drill-card:hover { border-left-color: var(--gold); }
+
+  .drill-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .drill-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .drill-desc {
+    font-size: 0.82rem;
+    color: rgba(251,245,232,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── FLAG PULL STATIONS ── */
+  .stations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .station-card {
+    background: linear-gradient(135deg, #1E1E1E 0%, #161616 100%);
+    border: 1px solid rgba(200,153,42,0.12);
+    padding: 1.5rem;
+  }
+
+  .station-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .station-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .station-cues {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+
+  .station-cues li {
+    font-size: 0.82rem;
+    color: rgba(251,245,232,0.55);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .station-cues li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  /* ── PROGRESSION TABLE ── */
+  .prog-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .prog-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 1rem 1.25rem;
+    text-align: left;
+    background: rgba(200,153,42,0.08);
+    border-bottom: 2px solid rgba(200,153,42,0.3);
+  }
+
+  .prog-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: rgba(251,245,232,0.75);
+    vertical-align: top;
+  }
+
+  .prog-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .prog-table .day-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0D0D;
+    border-top: 2px solid rgba(200,153,42,0.2);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: rgba(251,245,232,0.3);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* ── UTIL ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    .hero-nav { gap: 0.75rem; }
+  }
+
+  .pill {
+    display: inline-block;
+    background: var(--maroon);
+    border: 1px solid var(--maroon-light);
+    color: var(--gold-pale);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.7rem;
+    text-transform: uppercase;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .highlight-box {
+    background: rgba(200,153,42,0.07);
+    border: 1px solid rgba(200,153,42,0.2);
+    border-left: 4px solid var(--gold);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .highlight-box p {
+    font-size: 0.9rem;
+    color: rgba(251,245,232,0.7);
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Dimond High School · Anchorage, Alaska</div>
+    <div class="hero-title">LYNX</div>
+    <div class="hero-subtitle">Flag Football</div>
+    <div class="hero-divider"></div>
+    <div class="hero-tagline">5-Day Practice System · Passing Concepts · Drills Library</div>
+    <div class="hero-nav">
+      <a href="#main" class="btn btn-solid" onclick="switchTab('schedule', event)">Practice Schedule</a>
+      <a href="#main" class="btn" onclick="switchTab('concepts', event)">Passing Concepts</a>
+      <a href="#main" class="btn" onclick="switchTab('drills', event)">Drills</a>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY TAB NAV -->
+<nav class="tab-nav" id="main">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" onclick="switchTab('schedule', event)">Practice Schedule</button>
+    <button class="tab-btn" onclick="switchTab('structure', event)">Daily Structure</button>
+    <button class="tab-btn" onclick="switchTab('concepts', event)">Passing Concepts</button>
+    <button class="tab-btn" onclick="switchTab('screens', event)">Screen Game</button>
+    <button class="tab-btn" onclick="switchTab('flagpull', event)">Flag Pull Circuit</button>
+    <button class="tab-btn" onclick="switchTab('drills', event)">Agility Drills</button>
+    <button class="tab-btn" onclick="switchTab('progression', event)">5-Day Progression</button>
+    <button class="tab-btn" onclick="switchTab('playbook', event)">USA ADM Playbook</button>
+  </div>
+</nav>
+
+<!-- ======== PANELS ======== -->
+
+<!-- SCHEDULE -->
+<section id="panel-schedule" class="panel active">
+  <div class="section-inner">
+    <div class="section-label">5-Day Install</div>
+    <div class="section-title">Practice Schedule</div>
+    <div class="section-divider"></div>
+
+    <div class="highlight-box">
+      <p>Each practice follows an 8-segment structure totaling <strong>90 minutes</strong>. The week builds from base install through competition-ready game prep — offense and defense developed in parallel every day.</p>
+    </div>
+
+    <div class="day-grid">
+
+      <!-- DAY 1 -->
+      <div class="day-card">
+        <div class="day-number">01</div>
+        <div class="day-title">Base Install Day</div>
+        <ul class="day-focus-list">
+          <li>Introduce base offense and base defense</li>
+          <li>Teach pursuit, alignment, and communication</li>
+          <li>Install simple run/pass concepts</li>
+        </ul>
+        <div style="margin-bottom:0.5rem;">
+          <span class="pill">Offense</span><span class="pill">Defense</span><span class="pill">Base Install</span>
+        </div>
+        <div class="day-segments">
+          <div class="segment"><span class="segment-name">Dynamic Warm-Up / Agility</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Flag Pull Circuit</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Individuals</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Group Period</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">7×7 Pass Skelly</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Situational</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Team Period</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Conditioning / Review</span><span class="segment-time">5 min</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card">
+        <div class="day-number">02</div>
+        <div class="day-title">Run Game / Run Defense</div>
+        <ul class="day-focus-list">
+          <li>Offensive run game timing</li>
+          <li>Defensive pursuit and edge control</li>
+          <li>Better flag pulling in traffic</li>
+        </ul>
+        <div style="margin-bottom:0.5rem;">
+          <span class="pill">Run Game</span><span class="pill">Pursuit</span><span class="pill">Edge Control</span>
+        </div>
+        <div class="day-segments">
+          <div class="segment"><span class="segment-name">Dynamic Warm-Up / Agility</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Flag Pull Circuit</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Individuals</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Group Period</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">7×7 Pass Skelly</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Situational (short yardage)</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Team Period (heavy run)</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Conditioning / Review</span><span class="segment-time">5 min</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card">
+        <div class="day-number">03</div>
+        <div class="day-title">Pass Game / Coverage</div>
+        <ul class="day-focus-list">
+          <li>Offensive timing in pass game</li>
+          <li>Defensive coverage discipline</li>
+          <li>7×7 heavy day</li>
+        </ul>
+        <div style="margin-bottom:0.5rem;">
+          <span class="pill">Pass Game</span><span class="pill">Coverage</span><span class="pill">7×7</span>
+        </div>
+        <div class="day-segments">
+          <div class="segment"><span class="segment-name">Dynamic Warm-Up / Agility</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Flag Pull Circuit</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Individuals</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Group Period</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">7×7 Pass Skelly</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Situational (3rd & medium)</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Team Period</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Conditioning / Review</span><span class="segment-time">5 min</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-card">
+        <div class="day-number">04</div>
+        <div class="day-title">Motion / Misdirection</div>
+        <ul class="day-focus-list">
+          <li>Offensive movement and deception</li>
+          <li>Defensive communication and adjustment</li>
+          <li>Handling motion, bunch, rollout, counters</li>
+        </ul>
+        <div style="margin-bottom:0.5rem;">
+          <span class="pill">Motion</span><span class="pill">Misdirection</span><span class="pill">Adjustments</span>
+        </div>
+        <div class="day-segments">
+          <div class="segment"><span class="segment-name">Dynamic Warm-Up / Agility</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Flag Pull Circuit</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Individuals</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Group Period</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">7×7 Pass Skelly</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Situational (best motion play)</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Team Period</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Conditioning / Review</span><span class="segment-time">5 min</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="day-card">
+        <div class="day-number">05</div>
+        <div class="day-title">Game Prep / Competition Day</div>
+        <ul class="day-focus-list">
+          <li>Review offense and defense</li>
+          <li>Situational football</li>
+          <li>High-tempo execution — let players compete</li>
+        </ul>
+        <div style="margin-bottom:0.5rem;">
+          <span class="pill">Review</span><span class="pill">Situational</span><span class="pill">Competition</span>
+        </div>
+        <div class="day-segments">
+          <div class="segment"><span class="segment-name">Dynamic Warm-Up / Agility</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Flag Pull Circuit (best-of-week)</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Individuals</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">Group Period (top 5 plays)</span><span class="segment-time">15 min</span></div>
+          <div class="segment"><span class="segment-name">7×7 Competitive Skelly</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Situational (goal line, 4th down)</span><span class="segment-time">10 min</span></div>
+          <div class="segment"><span class="segment-name">Team / Scrimmage</span><span class="segment-time">20 min</span></div>
+          <div class="segment"><span class="segment-name">Review</span><span class="segment-time">—</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DAILY STRUCTURE -->
+<section id="panel-structure" class="panel">
+  <div class="section-inner">
+    <div class="section-label">90-Minute Template</div>
+    <div class="section-title">Daily Practice Structure</div>
+    <div class="section-divider"></div>
+
+    <div class="two-col">
+      <div>
+        <div class="timeline">
+          <div class="tl-time">15</div>
+          <div class="tl-body">
+            <div class="tl-title">Dynamic Warm-Up / Agility</div>
+            <div class="tl-desc">High knees, butt kicks, karaoke, hip openers, A-skips, 5-yard burst starts, bag agility. Rotated from the agility drill menu.</div>
+          </div>
+
+          <div class="tl-time">10</div>
+          <div class="tl-body">
+            <div class="tl-title">Flag Pull Circuit</div>
+            <div class="tl-desc">4 stations rotated daily. Breakdown position, near-hip tracking, angle pulls, open-field 1v1, chase pulls, sideline pulls.</div>
+          </div>
+
+          <div class="tl-time">20</div>
+          <div class="tl-body">
+            <div class="tl-title">Individual Periods</div>
+            <div class="tl-desc">Offense (QB, WR, OL/C) and Defense (Rush, LB, DB) in position groups. Focus shifts each day per the install progression.</div>
+          </div>
+
+          <div class="tl-time">15</div>
+          <div class="tl-body">
+            <div class="tl-title">Group Period</div>
+            <div class="tl-desc">Install or rep unit concepts — run fits, coverage shells, passing combos. Offense and defense work together in small-group reps.</div>
+          </div>
+
+          <div class="tl-time">15</div>
+          <div class="tl-body">
+            <div class="tl-title">7×7 Pass Skelly</div>
+            <div class="tl-desc">No full rush. Offense focuses on alignment, spacing, QB timing. Defense on communication, zone depth, break on throw.</div>
+          </div>
+
+          <div class="tl-time">10</div>
+          <div class="tl-body">
+            <div class="tl-title">Situational / Perfect Play-Call</div>
+            <div class="tl-desc">Goal line, 3rd & short, 3rd & long, 2-point plays, must-score/must-stop. One situation rehearsed to perfection.</div>
+          </div>
+
+          <div class="tl-time">20</div>
+          <div class="tl-body">
+            <div class="tl-title">Team Period</div>
+            <div class="tl-desc">Scripted plays or controlled scrimmage. Mix of run/pass. Focus on tempo, communication, and huddle discipline.</div>
+          </div>
+
+          <div class="tl-time">5</div>
+          <div class="tl-body">
+            <div class="tl-title">Conditioning / Review</div>
+            <div class="tl-desc">Short conditioning finish (pursuit drill, continuous run). Team recap of the day's themes and corrections.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="highlight-box" style="margin-top:0;">
+          <p><strong style="color:var(--gold-pale);">Skelly Situations to Rep:</strong><br>Open field · Red zone · Goal line · 3rd & medium · 3rd & long</p>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <div class="section-label" style="margin-bottom:1rem;">Individual Period Focus by Day</div>
+          <table class="prog-table" style="font-size:0.82rem;">
+            <thead>
+              <tr><th>Day</th><th>Offense</th><th>Defense</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="day-label">1</td><td>Stance, routes, snap/exchange</td><td>Alignment, leverage, backpedal</td></tr>
+              <tr><td class="day-label">2</td><td>Mesh timing, stalk block</td><td>Contain, alley fit, force tech</td></tr>
+              <tr><td class="day-label">3</td><td>Drop, rhythm throw, rollout</td><td>Rush lanes, hook drops, deep angle</td></tr>
+              <tr><td class="day-label">4</td><td>Play-action, bunch alignment</td><td>Motion bump, bunch/trips checks</td></tr>
+              <tr><td class="day-label">5</td><td>QB/WR timing, route depth</td><td>Alignment, drops, rush lanes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSING CONCEPTS -->
+<section id="panel-concepts" class="panel">
+  <div class="section-inner">
+    <div class="section-label">State-Named Concepts</div>
+    <div class="section-title">Passing Concepts</div>
+    <div class="section-divider"></div>
+
+    <div class="highlight-box">
+      <p>Each concept is named after a state or team for easy huddle communication. The name carries the formation + concept in one word — e.g., <strong style="color:var(--gold-pale);">"Trips Right – Texas"</strong> tells everyone their alignment and route tree simultaneously.</p>
+    </div>
+
+    <div class="concepts-grid">
+
+      <div class="concept-card">
+        <div class="concept-num">1</div>
+        <div class="concept-name">Texas</div>
+        <div class="concept-alt">Smash · High-Low Corner</div>
+        <div class="concept-key">Trips Right – Texas</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">X</span> Hitch (5–6 yds)</li>
+          <li><span class="route-pos">Y</span> Corner (10–12 yds)</li>
+          <li><span class="route-pos">Z</span> Fade / Clear</li>
+          <li><span class="route-pos">H</span> Flat / Arrow</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Corner → Flat → Hitch</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">2</div>
+        <div class="concept-name">Miami</div>
+        <div class="concept-alt">Mesh · Man-Coverage Beater</div>
+        <div class="concept-key">Doubles – Miami</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">X</span> Shallow Cross (4–5 yds)</li>
+          <li><span class="route-pos">Z</span> Shallow Cross (opposite)</li>
+          <li><span class="route-pos">Y</span> Sit / Hook (6–8 yds)</li>
+          <li><span class="route-pos">H</span> Wheel or Corner</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Mesh → Sit → Wheel</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">3</div>
+        <div class="concept-name">Oregon</div>
+        <div class="concept-alt">Y-Cross · Zone Stretch</div>
+        <div class="concept-key">Trips Left – Oregon</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">Y</span> Deep Cross (10–12 yds)</li>
+          <li><span class="route-pos">X</span> Post or Dig (12–15 yds)</li>
+          <li><span class="route-pos">Z</span> Go / Clear</li>
+          <li><span class="route-pos">H</span> Flat / Check-release</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Cross → Post/Dig → Flat</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">4</div>
+        <div class="concept-name">Bama</div>
+        <div class="concept-alt">Four Verticals · Vertical Attack</div>
+        <div class="concept-key">Empty – Bama</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">X</span> Go</li>
+          <li><span class="route-pos">Z</span> Go</li>
+          <li><span class="route-pos">Y</span> Seam</li>
+          <li><span class="route-pos">H</span> Seam / Bender (vs Cover 2)</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Seam → Outside Fade → Checkdown</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">5</div>
+        <div class="concept-name">Iowa</div>
+        <div class="concept-alt">Stick/Snag · Chain Mover</div>
+        <div class="concept-key">Trips – Iowa</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">Y</span> Stick (Out / Sit / In)</li>
+          <li><span class="route-pos">H</span> Snag (Under hook)</li>
+          <li><span class="route-pos">Z</span> Corner</li>
+          <li><span class="route-pos">X</span> Slant or Fade</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Stick → Snag → Corner</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">6</div>
+        <div class="concept-name">Hawaii</div>
+        <div class="concept-alt">Flood/Sail · 3-Level Sideline</div>
+        <div class="concept-key">Boot Right – Hawaii</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">Z</span> Go / Clear</li>
+          <li><span class="route-pos">Y</span> Sail (12–15 yd Out)</li>
+          <li><span class="route-pos">H</span> Flat</li>
+          <li><span class="route-pos">X</span> Backside Slant or Post</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Sail → Flat → Backside</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">7</div>
+        <div class="concept-name">Ohio</div>
+        <div class="concept-alt">Dagger · Middle-of-Field Read</div>
+        <div class="concept-key">Doubles – Ohio</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">X</span> Go / Clear</li>
+          <li><span class="route-pos">Z</span> Dig (12–15 yds)</li>
+          <li><span class="route-pos">Y</span> Seam</li>
+          <li><span class="route-pos">H</span> Check-release / Flat</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Dig → Seam → Checkdown</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">8</div>
+        <div class="concept-name">Nebraska</div>
+        <div class="concept-alt">Levels · Inside Zone Overload</div>
+        <div class="concept-key">Trips – Nebraska</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">X</span> Dig (10–12 yds)</li>
+          <li><span class="route-pos">H</span> Shallow Cross (4–5 yds)</li>
+          <li><span class="route-pos">Y</span> Curl / Sit (6–8 yds)</li>
+          <li><span class="route-pos">Z</span> Go / Clear</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Dig → Shallow → Curl</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">9</div>
+        <div class="concept-name">Arizona</div>
+        <div class="concept-alt">Spacing · Quick Zone Beater</div>
+        <div class="concept-key">Empty – Arizona</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">X</span> Hitch</li>
+          <li><span class="route-pos">Z</span> Hitch</li>
+          <li><span class="route-pos">Y</span> Hook / Sit</li>
+          <li><span class="route-pos">H</span> Arrow / Speed Out</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>Best leverage throw</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-num">10</div>
+        <div class="concept-name">Georgia</div>
+        <div class="concept-alt">China/Return · Red-Zone Trap Beater</div>
+        <div class="concept-key">Red Right – Georgia</div>
+        <ul class="concept-routes">
+          <li><span class="route-pos">X</span> China (5-yd inside stem → pivot)</li>
+          <li><span class="route-pos">H</span> Speed Out</li>
+          <li><span class="route-pos">Y</span> Seam</li>
+          <li><span class="route-pos">Z</span> Go / Clear</li>
+        </ul>
+        <div class="qb-read">QB Read: <span>China → Out → Seam</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN GAME -->
+<section id="panel-screens" class="panel">
+  <div class="section-inner">
+    <div class="section-label">Mirrors Core Concepts</div>
+    <div class="section-title">Screen Game</div>
+    <div class="section-divider"></div>
+
+    <div class="highlight-box">
+      <p>Every screen mirrors a core passing concept — the defense sees the same look before the ball goes to an unexpected receiver. Sell the concept first, then hit the screen.</p>
+    </div>
+
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <div class="concept-name">Miami Screen</div>
+        <div class="concept-alt">RB Middle Screen · Mesh Look</div>
+        <ul class="concept-routes" style="margin-top:0.75rem;">
+          <li><span class="route-pos">X/Z</span> Shallow cross (sell mesh)</li>
+          <li><span class="route-pos">Y</span> Sit (sell)</li>
+          <li><span class="route-pos">RB</span> Delay → Middle screen</li>
+        </ul>
+        <div class="qb-read">Looks like Mesh — <span>hits inside</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-name">Texas Bubble</div>
+        <div class="concept-alt">Bubble Screen</div>
+        <ul class="concept-routes" style="margin-top:0.75rem;">
+          <li><span class="route-pos">Z</span> Bubble</li>
+          <li><span class="route-pos">H</span> Block #1</li>
+          <li><span class="route-pos">Y</span> Block #2</li>
+          <li><span class="route-pos">X</span> Slant (hold CB)</li>
+        </ul>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-name">Arizona Now</div>
+        <div class="concept-alt">Quick Smoke Screen</div>
+        <ul class="concept-routes" style="margin-top:0.75rem;">
+          <li><span class="route-pos">X/Z</span> Now screen</li>
+          <li><span class="route-pos">H/Y</span> Block leverage</li>
+        </ul>
+        <div class="qb-read"><span>Auto vs soft cushion</span></div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-name">Hawaii Tunnel</div>
+        <div class="concept-alt">Tunnel Screen</div>
+        <ul class="concept-routes" style="margin-top:0.75rem;">
+          <li><span class="route-pos">Z</span> Vertical → Tunnel</li>
+          <li><span class="route-pos">Y/H</span> Release inside block</li>
+          <li><span class="route-pos">X</span> Clear</li>
+        </ul>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-name">Georgia TE Screen</div>
+        <div class="concept-alt">Delay TE Screen</div>
+        <ul class="concept-routes" style="margin-top:0.75rem;">
+          <li><span class="route-pos">Y</span> Delay → Screen</li>
+          <li><span class="route-pos">X/Z</span> Go / Clear</li>
+          <li><span class="route-pos">H</span> Flat opposite</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;">
+      <div class="section-label">Exotic Formations</div>
+      <div class="section-title" style="font-size:2rem;">Formation Packages</div>
+      <div class="section-divider"></div>
+
+      <div class="concepts-grid">
+        <div class="concept-card">
+          <div class="concept-name" style="font-size:1.3rem;">Trips Bunch</div>
+          <div class="concept-alt">Nasty Split · Natural Picks</div>
+          <div style="font-size:0.82rem; color:rgba(251,245,232,0.5); margin:0.5rem 0 0.75rem; line-height:1.6;">Condensed spacing creates natural rub routes. Corner can't pass off the corner route in Smash look.</div>
+          <div class="pill">Miami (Mesh)</div>
+          <div class="pill">Texas (Smash)</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-name" style="font-size:1.3rem;">Empty Quads</div>
+          <div class="concept-alt">Forces Coverage Declaration</div>
+          <div style="font-size:0.82rem; color:rgba(251,245,232,0.5); margin:0.5rem 0 0.75rem; line-height:1.6;">Defense must show their hand pre-snap. Inside seam is the first read vs any coverage.</div>
+          <div class="pill">Bama (Verts)</div>
+          <div class="pill">Arizona (Spacing)</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-name" style="font-size:1.3rem;">Stack (2×2)</div>
+          <div class="concept-alt">Free Releases</div>
+          <div style="font-size:0.82rem; color:rgba(251,245,232,0.5); margin:0.5rem 0 0.75rem; line-height:1.6;">Stacked alignment creates free releases off the line of scrimmage on every route.</div>
+          <div class="pill">Oregon (Y-Cross)</div>
+          <div class="pill">Nebraska (Levels)</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-name" style="font-size:1.3rem;">Pony (2 RB)</div>
+          <div class="concept-alt">Personnel Mismatch</div>
+          <div style="font-size:0.82rem; color:rgba(251,245,232,0.5); margin:0.5rem 0 0.75rem; line-height:1.6;">Defense misaligns to unfamiliar personnel. RB2 leaks as a checkdown valve on flood side.</div>
+          <div class="pill">Hawaii (Flood)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAG PULL -->
+<section id="panel-flagpull" class="panel">
+  <div class="section-inner">
+    <div class="section-label">10 min daily · Rotate 4 stations</div>
+    <div class="section-title">Flag Pull Circuit</div>
+    <div class="section-divider"></div>
+
+    <div class="highlight-box">
+      <p>Run 4 stations each day from this menu. Emphasize controlled breakdown over lunging — every drill should finish with a clean pull under balance. Stations progress in difficulty across the week.</p>
+    </div>
+
+    <div class="stations-grid">
+      <div class="station-card">
+        <div class="station-num">01</div>
+        <div class="station-name">Breakdown Position</div>
+        <ul class="station-cues">
+          <li>Sink hips low</li>
+          <li>Short, choppy feet</li>
+          <li>Balance under control</li>
+        </ul>
+      </div>
+      <div class="station-card">
+        <div class="station-num">02</div>
+        <div class="station-name">Near-Hip Tracking</div>
+        <ul class="station-cues">
+          <li>Track the near hip, not the ball</li>
+          <li>Avoid lunging</li>
+          <li>Grab and release cleanly</li>
+        </ul>
+      </div>
+      <div class="station-card">
+        <div class="station-num">03</div>
+        <div class="station-name">Angle Pull</div>
+        <ul class="station-cues">
+          <li>Pursue inside-out</li>
+          <li>Take proper angle to cut off</li>
+          <li>Finish under control</li>
+        </ul>
+      </div>
+      <div class="station-card">
+        <div class="station-num">04</div>
+        <div class="station-name">Open-Field Pull</div>
+        <ul class="station-cues">
+          <li>One-on-one in open space</li>
+          <li>Force the cut first</li>
+          <li>Secure the flag after</li>
+        </ul>
+      </div>
+      <div class="station-card">
+        <div class="station-num">05</div>
+        <div class="station-name">Chase Pull</div>
+        <ul class="station-cues">
+          <li>Recover from behind</li>
+          <li>Attack the near hip</li>
+          <li>Finish through the runner</li>
+        </ul>
+      </div>
+      <div class="station-card">
+        <div class="station-num">06</div>
+        <div class="station-name">Sideline Pull</div>
+        <ul class="station-cues">
+          <li>Use the sideline as your help</li>
+          <li>Squeeze the space</li>
+          <li>Pull without overrunning</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <div class="section-label">Day-by-Day Emphasis</div>
+      <div style="margin-top:1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;">
+        <div class="drill-card">
+          <div class="drill-cat">Day 1</div>
+          <div class="drill-name">Fundamentals</div>
+          <div class="drill-desc">Breakdown · Near-hip tracking · Side-angle pull · Chase-down pull · Open-field pull</div>
+        </div>
+        <div class="drill-card">
+          <div class="drill-cat">Day 2</div>
+          <div class="drill-name">Traffic &amp; Pursuit</div>
+          <div class="drill-desc">Flag pull in traffic · Inside-out pursuit pull · Sideline angle pull · 2-player pursuit to 1 ballcarrier</div>
+        </div>
+        <div class="drill-card">
+          <div class="drill-cat">Day 3</div>
+          <div class="drill-name">Post-Catch Situations</div>
+          <div class="drill-desc">Flag pull after catch · Close space under control · Angle pull from inside leverage · Open-field 1v1</div>
+        </div>
+        <div class="drill-card">
+          <div class="drill-cat">Day 4</div>
+          <div class="drill-name">Misdirection Reads</div>
+          <div class="drill-desc">Misdirection angle pull · Late redirect pull · Team pursuit pull · Ballcarrier cutback pull</div>
+        </div>
+        <div class="drill-card">
+          <div class="drill-cat">Day 5</div>
+          <div class="drill-name">Best-of-Week Review</div>
+          <div class="drill-desc">Breakdown · Angle pull · Chase pull · Open-field pull — competitive finish</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGILITY DRILLS -->
+<section id="panel-drills" class="panel">
+  <div class="section-inner">
+    <div class="section-label">Full Menu · Rotate All Week</div>
+    <div class="section-title">Agility Drills</div>
+    <div class="section-divider"></div>
+
+    <div class="two-col">
+      <div>
+        <div class="section-label" style="margin-bottom:1rem;">Linear</div>
+        <div class="drills-grid" style="grid-template-columns:1fr; gap: 0.75rem;">
+          <div class="drill-card"><div class="drill-cat">Linear</div><div class="drill-name">5-Yard Burst</div><div class="drill-desc">Short-area acceleration from athletic stance.</div></div>
+          <div class="drill-card"><div class="drill-cat">Linear</div><div class="drill-name">10-Yard Acceleration</div><div class="drill-desc">Drive phase into top-end speed over 10 yards.</div></div>
+          <div class="drill-card"><div class="drill-cat">Linear</div><div class="drill-name">Falling Start</div><div class="drill-desc">Lean until fall, then explode — trains reactive first step.</div></div>
+        </div>
+
+        <div class="section-label" style="margin-top:2rem; margin-bottom:1rem;">Lateral</div>
+        <div class="drills-grid" style="grid-template-columns:1fr; gap: 0.75rem;">
+          <div class="drill-card"><div class="drill-cat">Lateral</div><div class="drill-name">Shuffle-Shuffle-Sprint</div><div class="drill-desc">Two lateral shuffles, then burst at an angle. Trains direction change.</div></div>
+          <div class="drill-card"><div class="drill-cat">Lateral</div><div class="drill-name">Mirror Drill</div><div class="drill-desc">Partner mirror for 5 sec — both react, both lead. Great for DBs and WRs.</div></div>
+          <div class="drill-card"><div class="drill-cat">Lateral</div><div class="drill-name">5-10-5 Shuttle</div><div class="drill-desc">Straddling center line: 5 yds right → 10 yds left → 5 yds back. Touch each line.</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label" style="margin-bottom:1rem;">Change of Direction</div>
+        <div class="drills-grid" style="grid-template-columns:1fr; gap: 0.75rem;">
+          <div class="drill-card"><div class="drill-cat">COD</div><div class="drill-name">Cone Weave</div><div class="drill-desc">Curved path through 5–6 cones. Emphasize hip drop and lean into each gate.</div></div>
+          <div class="drill-card"><div class="drill-cat">COD</div><div class="drill-name">3-Cone Break</div><div class="drill-desc">Sprint to cone, break back, around figure-8 through 3 cones. Low body position.</div></div>
+          <div class="drill-card"><div class="drill-cat">COD</div><div class="drill-name">Plant &amp; Burst</div><div class="drill-desc">Hard plant on outside foot, drive back the opposite direction.</div></div>
+          <div class="drill-card"><div class="drill-cat">COD</div><div class="drill-name">Box Drill</div><div class="drill-desc">Sprint → shuffle → backpedal → shuffle around a 5×5 yd square.</div></div>
+        </div>
+
+        <div class="section-label" style="margin-top:2rem; margin-bottom:1rem;">Reaction</div>
+        <div class="drills-grid" style="grid-template-columns:1fr; gap: 0.75rem;">
+          <div class="drill-card"><div class="drill-cat">Reaction</div><div class="drill-name">Coach Point Drill</div><div class="drill-desc">Athlete in stance; coach points direction, athlete bursts immediately.</div></div>
+          <div class="drill-card"><div class="drill-cat">Reaction</div><div class="drill-name">Ball Drop Reaction</div><div class="drill-desc">Coach drops ball from shoulder height; athlete sprints to catch before second bounce.</div></div>
+          <div class="drill-card"><div class="drill-cat">Reaction</div><div class="drill-name">Partner Mirror (Advanced)</div><div class="drill-desc">10-yd zone, leader changes direction freely, mirror matches for 5–8 sec.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <div class="section-label" style="margin-bottom:1rem;">Ladder Drills</div>
+      <div class="drills-grid">
+        <div class="drill-card"><div class="drill-cat">Ladder</div><div class="drill-name">1-in-the-Hole Forward</div><div class="drill-desc">One foot per rung, drive arms, stay on balls of feet.</div></div>
+        <div class="drill-card"><div class="drill-cat">Ladder</div><div class="drill-name">2-in-the-Hole Forward</div><div class="drill-desc">Both feet in each rung before advancing.</div></div>
+        <div class="drill-card"><div class="drill-cat">Ladder</div><div class="drill-name">Ickey Shuffle</div><div class="drill-desc">2-in, step out right, 2-in, step out left — rhythmic lateral shuffle pattern.</div></div>
+        <div class="drill-card"><div class="drill-cat">Ladder</div><div class="drill-name">Carioca</div><div class="drill-desc">Lateral crossover run through ladder. Hips rotate fully on each cross.</div></div>
+        <div class="drill-card"><div class="drill-cat">Ladder</div><div class="drill-name">Hop Scotch</div><div class="drill-desc">Straddle-jump-straddle pattern. Emphasize explosive landing.</div></div>
+        <div class="drill-card"><div class="drill-cat">Ladder</div><div class="drill-name">In-Out Shuffle</div><div class="drill-desc">Feet in, feet out laterally. 1-foot and 2-foot variations.</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <div class="section-label" style="margin-bottom:1rem;">Bag / Barrier Drills</div>
+      <div class="drills-grid">
+        <div class="drill-card"><div class="drill-cat">Bags</div><div class="drill-name">1-Foot Through Bags</div><div class="drill-desc">Single-leg hop through each bag. Sprint out 3 yards off the last bag.</div></div>
+        <div class="drill-card"><div class="drill-cat">Bags</div><div class="drill-name">2-Foot Through Bags</div><div class="drill-desc">Both feet in each gap. Drive hips forward on each landing.</div></div>
+        <div class="drill-card"><div class="drill-cat">Bags</div><div class="drill-name">Lateral Weave</div><div class="drill-desc">Lateral two-foot hop over and back across a line of bags.</div></div>
+        <div class="drill-card"><div class="drill-cat">Bags</div><div class="drill-name">Tap Bag Drill</div><div class="drill-desc">Sprint through bags, inside hand tags each gate. Low body position.</div></div>
+        <div class="drill-card"><div class="drill-cat">Bags</div><div class="drill-name">Wheel Bag Drill</div><div class="drill-desc">Shuffle around 4-bag wheel, reverse on command, sprint over intersection.</div></div>
+        <div class="drill-card"><div class="drill-cat">Bags</div><div class="drill-name">Buzz &amp; Accelerate</div><div class="drill-desc">Rapid foot buzz on approach, then change direction and accelerate out.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESSION TABLE -->
+<section id="panel-progression" class="panel">
+  <div class="section-inner">
+    <div class="section-label">Install Map</div>
+    <div class="section-title">5-Day Progression</div>
+    <div class="section-divider"></div>
+
+    <div class="highlight-box">
+      <p>The week is designed so every layer builds on the previous day. By Day 5, players are executing a complete offense and defense under game-speed conditions with competitive skelly scoring.</p>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="prog-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Offensive Focus</th>
+            <th>Defensive Focus</th>
+            <th>Skelly Focus</th>
+            <th>Situational Theme</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="day-label">1</td>
+            <td>Base formation, 5 run concepts, 2 pass combos</td>
+            <td>Base front, base zone coverage</td>
+            <td>Alignment and spacing</td>
+            <td>Best quick pass · Best safe coverage</td>
+          </tr>
+          <tr>
+            <td class="day-label">2</td>
+            <td>Run game — inside run, sweep, counter</td>
+            <td>Run fits and pursuit lanes</td>
+            <td>Quick throws only</td>
+            <td>Short-yardage run · Goal-line defense</td>
+          </tr>
+          <tr>
+            <td class="day-label">3</td>
+            <td>Pass game — timing, rollout, screen, deep shot</td>
+            <td>Coverage discipline, rush lanes</td>
+            <td>Full pass emphasis</td>
+            <td>3rd & medium · Red-zone coverage</td>
+          </tr>
+          <tr>
+            <td class="day-label">4</td>
+            <td>Motion, rollout, misdirection, play-action</td>
+            <td>Motion checks and adjustments</td>
+            <td>Motion and bunch concepts</td>
+            <td>Best motion play · Best adjustment call</td>
+          </tr>
+          <tr>
+            <td class="day-label">5</td>
+            <td>Review top 2 runs, 2 passes, 1 special play</td>
+            <td>Review top checks and base coverages</td>
+            <td>Competitive — points for both sides</td>
+            <td>Goal line · 2-pt · 4th down must-convert</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:3rem;">
+      <div class="section-label" style="margin-bottom:1rem;">Day 5 Suggested Script</div>
+      <div class="drills-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+        <div class="station-card">
+          <div class="station-num" style="font-size:1.5rem;">01</div>
+          <div class="station-name">Opening Drive</div>
+        </div>
+        <div class="station-card">
+          <div class="station-num" style="font-size:1.5rem;">02</div>
+          <div class="station-name">Backed-Up Series</div>
+        </div>
+        <div class="station-card">
+          <div class="station-num" style="font-size:1.5rem;">03</div>
+          <div class="station-name">Red-Zone Series</div>
+        </div>
+        <div class="station-card">
+          <div class="station-num" style="font-size:1.5rem;">04</div>
+          <div class="station-name">Last-Play Situation</div>
+        </div>
+        <div class="station-card">
+          <div class="station-num" style="font-size:1.5rem;">05</div>
+          <div class="station-name">Must-Convert 4th Down</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USA ADM PLAYBOOK -->
+<section id="panel-playbook" class="panel">
+  <div class="section-inner">
+    <div class="section-label">USA Football · American Development Model</div>
+    <div class="section-title">7-on-7 Playbook</div>
+    <div class="section-divider"></div>
+
+    <div class="highlight-box">
+      <p>The USA Football ADM Playbook provides 5 base formations — each with 8–10 plays including passes, draws, RPOs, and run schemes. Every play lists individual routes for X, H, Y, Z, QB, and R1 along with coverage reads. Formations: <strong style="color:var(--gold-pale);">Duece · Trips Right · Twins Open Right · Tight Bunch Right · Empty</strong>.</p>
+    </div>
+
+    <!-- Formation selector tabs -->
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem;">
+      <button class="btn btn-solid" onclick="showFmn('duece', this)" id="fmn-duece" style="font-size:0.8rem; padding:0.6rem 1.2rem;">Duece</button>
+      <button class="btn" onclick="showFmn('trips', this)" id="fmn-trips" style="font-size:0.8rem; padding:0.6rem 1.2rem;">Trips Right</button>
+      <button class="btn" onclick="showFmn('twins', this)" id="fmn-twins" style="font-size:0.8rem; padding:0.6rem 1.2rem;">Twins Open Right</button>
+      <button class="btn" onclick="showFmn('bunch', this)" id="fmn-bunch" style="font-size:0.8rem; padding:0.6rem 1.2rem;">Tight Bunch Right</button>
+      <button class="btn" onclick="showFmn('empty', this)" id="fmn-empty" style="font-size:0.8rem; padding:0.6rem 1.2rem;">Empty</button>
+    </div>
+
+    <!-- ===== DUECE ===== -->
+    <div id="fmn-panel-duece" class="fmn-panel">
+      <div class="section-label" style="margin-bottom:0.5rem;">Formation 1</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--gold); margin-bottom:1.5rem;">Duece <span style="font-size:1rem; color:rgba(251,245,232,0.4); letter-spacing:0.1em; font-family:'Barlow Condensed',sans-serif; font-weight:600;">2×2 Balanced</span></div>
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-num">i</div>
+          <div class="concept-name" style="font-size:1.4rem;">Smash</div>
+          <div class="concept-alt">High-Low Corner · Cover 2/3/4 read</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> 5-yard Hitch</li>
+            <li><span class="route-pos">H</span> Flag</li>
+            <li><span class="route-pos">Y</span> Flag</li>
+            <li><span class="route-pos">Z</span> 5-yard Hitch</li>
+            <li><span class="route-pos">R1</span> Settle</li>
+          </ul>
+          <div class="qb-read">VS Cover 2: <span>throw open Flags</span> · VS Cover 3/4: <span>Hitches</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Comeback Vertical</div>
+          <div class="concept-alt">MOFO / MOFC read</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Comeback</li>
+            <li><span class="route-pos">H</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Comeback</li>
+            <li><span class="route-pos">R1</span> Settle</li>
+          </ul>
+          <div class="qb-read">MOFO: <span>Comeback or bend Vertical</span> · MOFC: <span>Vertical, influence safety</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Hitch (&amp; Go)</div>
+          <div class="concept-alt">Best cushion / matchup</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">H</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">Y</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">Z</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">R1</span> Settle or Flare Out</li>
+          </ul>
+          <div class="qb-read">Throw hitch to <span>most favorable matchup or biggest cushion</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iv</div>
+          <div class="concept-name" style="font-size:1.4rem;">Waggle</div>
+          <div class="concept-alt">Rollout · Delay Flare</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Post</li>
+            <li><span class="route-pos">H</span> 10-yard Drag</li>
+            <li><span class="route-pos">Y</span> Arrow</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Delay Flare</li>
+          </ul>
+          <div class="qb-read">QB: <span>Roll Out</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">v</div>
+          <div class="concept-name" style="font-size:1.4rem;">Slant Arrow</div>
+          <div class="concept-alt">Inside/Out crossers</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Slant</li>
+            <li><span class="route-pos">H</span> Arrow</li>
+            <li><span class="route-pos">Y</span> Arrow</li>
+            <li><span class="route-pos">Z</span> Slant</li>
+            <li><span class="route-pos">R1</span> Flare to Rush / Choice Flare</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vi</div>
+          <div class="concept-name" style="font-size:1.4rem;">Slant Wheel</div>
+          <div class="concept-alt">Man-coverage beater</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Slant</li>
+            <li><span class="route-pos">H</span> Wheel</li>
+            <li><span class="route-pos">Y</span> Wheel</li>
+            <li><span class="route-pos">Z</span> Slant</li>
+            <li><span class="route-pos">R1</span> Flare to Rush / Choice Flare</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Draw Right</div>
+          <div class="concept-alt">Delay Handoff · R1 run right</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Quick Hitch</li>
+            <li><span class="route-pos">H</span> Quick Hitch</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Draw Right</li>
+          </ul>
+          <div class="qb-read">QB: <span>Delay Handoff</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">viii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Draw Left</div>
+          <div class="concept-alt">Delay Handoff · R1 run left</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">H</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Quick Hitch</li>
+            <li><span class="route-pos">Z</span> Quick Hitch</li>
+            <li><span class="route-pos">R1</span> Draw Left</li>
+          </ul>
+          <div class="qb-read">QB: <span>Delay Handoff</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ix</div>
+          <div class="concept-name" style="font-size:1.4rem;">Vertical Quick Out RPO</div>
+          <div class="concept-alt">Direct snap · Run/Pass Option</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">H</span> Quick Out</li>
+            <li><span class="route-pos">Y</span> Quick Out</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Direct snap → handoff to QB → Vertical</li>
+          </ul>
+          <div class="qb-read">QB: Sidestep snap, receive handoff, <span>Run/Pass Option</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== TRIPS RIGHT ===== -->
+    <div id="fmn-panel-trips" class="fmn-panel" style="display:none;">
+      <div class="section-label" style="margin-bottom:0.5rem;">Formation 2</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--gold); margin-bottom:1.5rem;">Trips Right <span style="font-size:1rem; color:rgba(251,245,232,0.4); letter-spacing:0.1em; font-family:'Barlow Condensed',sans-serif; font-weight:600;">3×1 Overload</span></div>
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-num">i</div>
+          <div class="concept-name" style="font-size:1.4rem;">Smash Seam</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">Y</span> Vertical (vs 2-high: split safeties / vs 1-high: cross face)</li>
+            <li><span class="route-pos">Z</span> Quick Hitch</li>
+            <li><span class="route-pos">H</span> Flag</li>
+            <li><span class="route-pos">X</span> Open access (Hitch, Out, or Vertical per DB)</li>
+            <li><span class="route-pos">R1</span> Flare Left</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Waggle</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Shallow Drag</li>
+            <li><span class="route-pos">H</span> 10-yard Drag</li>
+            <li><span class="route-pos">Z</span> Post</li>
+            <li><span class="route-pos">R1</span> Flare to Trips side</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Hitch (&amp; Go)</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">Y</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">H</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">Z</span> 5-yd Hitch (&amp; Go)</li>
+            <li><span class="route-pos">R1</span> Flare to single receiver side</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iv</div>
+          <div class="concept-name" style="font-size:1.4rem;">Flood</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Deep Drag</li>
+            <li><span class="route-pos">Y</span> Quick Out</li>
+            <li><span class="route-pos">H</span> Out</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Flare to single receiver side or Settle</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">v</div>
+          <div class="concept-name" style="font-size:1.4rem;">Verticals</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Cross face of safety (2-high or 1-high)</li>
+            <li><span class="route-pos">H</span> Vertical Seam</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Flare to Rush or Settle</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vi</div>
+          <div class="concept-name" style="font-size:1.4rem;">Comeback Vertical</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Comeback</li>
+            <li><span class="route-pos">Y</span> Cross face of safety</li>
+            <li><span class="route-pos">H</span> Vertical Seam</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Flare to Rush or Settle</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Draw Right</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Hitch</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">H</span> Vertical Far Seam</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Draw Right</li>
+          </ul>
+          <div class="qb-read">QB: <span>Delay Handoff</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">viii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Draw Left</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Quick Out</li>
+            <li><span class="route-pos">H</span> Arrow</li>
+            <li><span class="route-pos">Z</span> Comeback</li>
+            <li><span class="route-pos">R1</span> Draw Left</li>
+          </ul>
+          <div class="qb-read">QB: <span>Delay Handoff</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ix</div>
+          <div class="concept-name" style="font-size:1.4rem;">QB Draw</div>
+          <div class="concept-alt">Direct snap · QB keeper</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">H</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Quick Hitch</li>
+            <li><span class="route-pos">R1</span> Direct snap → handoff to QB</li>
+          </ul>
+          <div class="qb-read">QB: Sidestep snap, receive handoff, <span>Run</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">x</div>
+          <div class="concept-name" style="font-size:1.4rem;">Comeback Vertical RPO</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Quick Out</li>
+            <li><span class="route-pos">H</span> Arrow</li>
+            <li><span class="route-pos">Z</span> Comeback</li>
+            <li><span class="route-pos">R1</span> Direct snap → handoff to QB → Flare</li>
+          </ul>
+          <div class="qb-read">QB: Sidestep snap, receive handoff, <span>Run/Pass Option</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== TWINS OPEN RIGHT ===== -->
+    <div id="fmn-panel-twins" class="fmn-panel" style="display:none;">
+      <div class="section-label" style="margin-bottom:0.5rem;">Formation 3</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--gold); margin-bottom:1.5rem;">Twins Open Right <span style="font-size:1rem; color:rgba(251,245,232,0.4); letter-spacing:0.1em; font-family:'Barlow Condensed',sans-serif; font-weight:600;">2×2 Split Wide</span></div>
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-num">i</div>
+          <div class="concept-name" style="font-size:1.4rem;">Smash</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Hitch</li>
+            <li><span class="route-pos">H</span> Flag</li>
+            <li><span class="route-pos">Y</span> Flag</li>
+            <li><span class="route-pos">Z</span> Hitch</li>
+            <li><span class="route-pos">R1</span> Settle</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Slant Arrow</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Slant</li>
+            <li><span class="route-pos">Y</span> Arrow</li>
+            <li><span class="route-pos">H</span> Arrow</li>
+            <li><span class="route-pos">Z</span> Slant</li>
+            <li><span class="route-pos">R1</span> Vertical</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Comeback Vertical</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Comeback</li>
+            <li><span class="route-pos">H</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Comeback</li>
+            <li><span class="route-pos">R1</span> Settle</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iv</div>
+          <div class="concept-name" style="font-size:1.4rem;">Slant Wheel</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Slant</li>
+            <li><span class="route-pos">H</span> Wheel</li>
+            <li><span class="route-pos">Y</span> Wheel</li>
+            <li><span class="route-pos">Z</span> Slant</li>
+            <li><span class="route-pos">R1</span> Flare Right</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">v</div>
+          <div class="concept-name" style="font-size:1.4rem;">Flood</div>
+          <div class="concept-alt">Roll Right</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Post</li>
+            <li><span class="route-pos">H</span> Post</li>
+            <li><span class="route-pos">Y</span> Out</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Arrow</li>
+          </ul>
+          <div class="qb-read">QB: <span>Roll Right</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vi</div>
+          <div class="concept-name" style="font-size:1.4rem;">Double Slant Wheel</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Post</li>
+            <li><span class="route-pos">H</span> Flare</li>
+            <li><span class="route-pos">Y</span> Slant</li>
+            <li><span class="route-pos">Z</span> Slant</li>
+            <li><span class="route-pos">R1</span> Wheel</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Zone Right</div>
+          <div class="concept-alt">H ball carrier · fake underneath</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Hitch</li>
+            <li><span class="route-pos">H</span> Zone Right (ball)</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Fake handoff underneath</li>
+          </ul>
+          <div class="qb-read">QB: <span>Handoff to H</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">viii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Zone Left</div>
+          <div class="concept-alt">R1 ball carrier · fake to H</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">H</span> Fake handoff underneath</li>
+            <li><span class="route-pos">Y</span> Hitch</li>
+            <li><span class="route-pos">Z</span> Hitch</li>
+            <li><span class="route-pos">R1</span> Zone Left (ball)</li>
+          </ul>
+          <div class="qb-read">QB: <span>Fake to H, handoff to R1</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ix</div>
+          <div class="concept-name" style="font-size:1.4rem;">RPO</div>
+          <div class="concept-alt">Direct snap · Run/Pass Option</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">H</span> Flare Right</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Receive snap → handoff to QB → Flare Left</li>
+          </ul>
+          <div class="qb-read">QB: Receive handoff from R1, <span>Run/Pass Option</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== TIGHT BUNCH RIGHT ===== -->
+    <div id="fmn-panel-bunch" class="fmn-panel" style="display:none;">
+      <div class="section-label" style="margin-bottom:0.5rem;">Formation 4</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--gold); margin-bottom:1.5rem;">Tight Bunch Right <span style="font-size:1rem; color:rgba(251,245,232,0.4); letter-spacing:0.1em; font-family:'Barlow Condensed',sans-serif; font-weight:600;">Condensed Bunch</span></div>
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-num">i</div>
+          <div class="concept-name" style="font-size:1.4rem;">Flood</div>
+          <div class="concept-alt">Roll Right</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Open Access</li>
+            <li><span class="route-pos">H</span> Arrow</li>
+            <li><span class="route-pos">Y</span> Flag</li>
+            <li><span class="route-pos">Z</span> Out</li>
+            <li><span class="route-pos">R1</span> Settle</li>
+          </ul>
+          <div class="qb-read">QB: <span>Roll Right</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Smash Seam</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Open Access</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">H</span> Flag</li>
+            <li><span class="route-pos">Z</span> Hitch</li>
+            <li><span class="route-pos">R1</span> Hitch</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Throwback</div>
+          <div class="concept-alt">Roll Right · Throw back to Z</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Shallow Drag</li>
+            <li><span class="route-pos">H</span> Wheel</li>
+            <li><span class="route-pos">Y</span> Quick Out</li>
+            <li><span class="route-pos">Z</span> Delay Drag</li>
+            <li><span class="route-pos">R1</span> Flare to Bunch</li>
+          </ul>
+          <div class="qb-read">QB: Roll Right, <span>throw back to Z</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iv</div>
+          <div class="concept-name" style="font-size:1.4rem;">Dagger</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">H</span> Outside Vertical</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Dig (8–10 yds)</li>
+            <li><span class="route-pos">R1</span> Flare to Bunch</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">v</div>
+          <div class="concept-name" style="font-size:1.4rem;">H Across Vertical Quick Out</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">H</span> Across, Quick Out</li>
+            <li><span class="route-pos">Y</span> Quick Out</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Settle</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vi</div>
+          <div class="concept-name" style="font-size:1.4rem;">H Across Zone Right</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Hitch</li>
+            <li><span class="route-pos">H</span> Across, Arrow</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Zone Right (ball)</li>
+          </ul>
+          <div class="qb-read">QB: <span>Handoff to R1</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vii</div>
+          <div class="concept-name" style="font-size:1.4rem;">H Sweep</div>
+          <div class="concept-alt">Shovel pass to H</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">H</span> Across, Sweep</li>
+            <li><span class="route-pos">Y</span> Hitch</li>
+            <li><span class="route-pos">Z</span> Clear</li>
+            <li><span class="route-pos">R1</span> Zone Right</li>
+          </ul>
+          <div class="qb-read">QB: <span>Shovel to H</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">viii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Comeback Vertical RPO</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Corner Back</li>
+            <li><span class="route-pos">H</span> Across, Vertical</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Direct snap → handoff to QB → Vertical</li>
+          </ul>
+          <div class="qb-read">QB: Sidestep snap, receive handoff, <span>Run/Pass Option</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== EMPTY ===== -->
+    <div id="fmn-panel-empty" class="fmn-panel" style="display:none;">
+      <div class="section-label" style="margin-bottom:0.5rem;">Formation 5</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--gold); margin-bottom:1.5rem;">Empty <span style="font-size:1rem; color:rgba(251,245,232,0.4); letter-spacing:0.1em; font-family:'Barlow Condensed',sans-serif; font-weight:600;">No Back · 5-Wide</span></div>
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-num">i</div>
+          <div class="concept-name" style="font-size:1.4rem;">Smash Seam</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Hitch</li>
+            <li><span class="route-pos">R1</span> Flag</li>
+            <li><span class="route-pos">H</span> Seam</li>
+            <li><span class="route-pos">Y</span> Flag</li>
+            <li><span class="route-pos">Z</span> Hitch</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Dagger</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Vertical</li>
+            <li><span class="route-pos">H</span> Vertical</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> 8–10 yard Dig</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iii</div>
+          <div class="concept-name" style="font-size:1.4rem;">Flood</div>
+          <div class="concept-alt">Roll Right</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Post</li>
+            <li><span class="route-pos">R1</span> Drag</li>
+            <li><span class="route-pos">H</span> Arrow</li>
+            <li><span class="route-pos">Y</span> Out</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+          </ul>
+          <div class="qb-read">QB: <span>Roll Right</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">iv</div>
+          <div class="concept-name" style="font-size:1.4rem;">Vertical Quick Out</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Quick Out</li>
+            <li><span class="route-pos">H</span> Settle or Seam</li>
+            <li><span class="route-pos">Y</span> Quick Out</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">v</div>
+          <div class="concept-name" style="font-size:1.4rem;">H Across Waggle</div>
+          <div class="concept-alt">Roll Right</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Post</li>
+            <li><span class="route-pos">R1</span> Drag</li>
+            <li><span class="route-pos">H</span> Across, Arrow</li>
+            <li><span class="route-pos">Y</span> Arrow</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+          </ul>
+          <div class="qb-read">QB: <span>Roll Right</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vi</div>
+          <div class="concept-name" style="font-size:1.4rem;">Mesh</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Drag</li>
+            <li><span class="route-pos">R1</span> Shallow Drag</li>
+            <li><span class="route-pos">H</span> Shallow Drag</li>
+            <li><span class="route-pos">Y</span> Drag</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">vii</div>
+          <div class="concept-name" style="font-size:1.4rem;">H Across Sweep Left</div>
+          <div class="concept-alt">Shovel pass to H</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Vertical</li>
+            <li><span class="route-pos">R1</span> Arrow</li>
+            <li><span class="route-pos">H</span> Across, Sweep Left (ball)</li>
+            <li><span class="route-pos">Y</span> Hitch</li>
+            <li><span class="route-pos">Z</span> Hitch</li>
+          </ul>
+          <div class="qb-read">QB: <span>Shovel to H</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">viii</div>
+          <div class="concept-name" style="font-size:1.4rem;">R1 Across Sweep Right</div>
+          <div class="concept-alt">Shovel pass to R1</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Hitch</li>
+            <li><span class="route-pos">R1</span> Across, Sweep Right (ball)</li>
+            <li><span class="route-pos">H</span> Arrow</li>
+            <li><span class="route-pos">Y</span> Arrow</li>
+            <li><span class="route-pos">Z</span> Vertical</li>
+          </ul>
+          <div class="qb-read">QB: <span>Shovel to R1</span></div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-num">ix</div>
+          <div class="concept-name" style="font-size:1.4rem;">Comeback Vertical RPO</div>
+          <div class="concept-alt">H motions back · Direct snap</div>
+          <ul class="concept-routes" style="margin-top:0.75rem;">
+            <li><span class="route-pos">X</span> Comeback</li>
+            <li><span class="route-pos">R1</span> Vertical</li>
+            <li><span class="route-pos">H</span> Motion back → direct snap → handoff to QB → Flare</li>
+            <li><span class="route-pos">Y</span> Vertical</li>
+            <li><span class="route-pos">Z</span> Comeback</li>
+          </ul>
+          <div class="qb-read">QB: <span>Run/Pass Option</span></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dimond Lynx</div>
+  <div class="footer-sub">Flag Football · Anchorage, Alaska</div>
+  <div style="margin-top:1.5rem; display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+    <span class="pill">5-Day Practice System</span>
+    <span class="pill">10 Passing Concepts</span>
+    <span class="pill">6 Flag Pull Stations</span>
+    <span class="pill">20+ Agility Drills</span>
+  </div>
+</footer>
+
+<script>
+  function switchTab(tab, e) {
+    if (e) e.preventDefault();
+    // Hide all panels
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    // Show selected
+    const panel = document.getElementById('panel-' + tab);
+    if (panel) panel.classList.add('active');
+    // Activate tab button
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + tab + "'")) {
+        b.classList.add('active');
+      }
+    });
+    // Scroll to nav
+    document.getElementById('main').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
