@@ -193,32 +193,32 @@
 
   .tab-nav-inner {
     max-width: 1200px; margin: 0 auto;
-    display: flex; gap: 0; overflow-x: auto;
-    scrollbar-width: none;
+    display: flex; flex-wrap: wrap; gap: 0;
   }
-  .tab-nav-inner::-webkit-scrollbar { display: none; }
 
   .tab-btn {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: rgba(251,245,232,0.5);
-    padding: 1.1rem 1.6rem;
+    padding: 0.9rem 1.2rem;
     border: none;
     background: none;
     cursor: pointer;
     white-space: nowrap;
     border-bottom: 3px solid transparent;
     transition: all 0.2s;
-    position: relative; top: 2px;
+    flex: 1 1 auto;
+    text-align: center;
   }
 
   .tab-btn:hover { color: var(--gold-pale); }
   .tab-btn.active {
     color: var(--gold);
     border-bottom-color: var(--gold);
+    background: rgba(200,153,42,0.05);
   }
 
   /* ── PANEL SYSTEM ── */
@@ -681,6 +681,7 @@
     <button class="tab-btn" onclick="switchTab('drills', event)">Agility Drills</button>
     <button class="tab-btn" onclick="switchTab('progression', event)">5-Day Progression</button>
     <button class="tab-btn" onclick="switchTab('playbook', event)">USA ADM Playbook</button>
+    <button class="tab-btn" onclick="switchTab('defense', event)">Defense</button>
   </div>
 </nav>
 
@@ -2082,6 +2083,219 @@
   </div>
 </section>
 
+<!-- DEFENSE -->
+<section id="panel-defense" class="panel">
+  <div class="section-inner">
+    <div class="section-label">Dimond Lynx</div>
+    <div class="section-title">Flag Defense</div>
+    <div class="section-divider"></div>
+
+    <!-- TERMINOLOGY -->
+    <div class="two-col" style="margin-bottom:3rem;">
+      <div>
+        <div class="section-label" style="margin-bottom:1rem;">Terminology</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-cat">Position</div><div class="drill-name" style="font-size:0.95rem;">R — Rusher</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-cat">Position</div><div class="drill-name" style="font-size:0.95rem;">S — Sam LB (Strong)</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-cat">Position</div><div class="drill-name" style="font-size:0.95rem;">W — Will LB (Weak)</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-cat">Position</div><div class="drill-name" style="font-size:0.95rem;">F — Free Safety</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-cat">Position</div><div class="drill-name" style="font-size:0.95rem;">L — Lynx</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-cat">Position</div><div class="drill-name" style="font-size:0.95rem;">C — Corner</div></div>
+        </div>
+        <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <span class="pill">Pinch/Jet</span><span class="pill">Alley</span><span class="pill">Force</span>
+          <span class="pill">Hook Curl Zone</span><span class="pill">Deep Zone</span>
+          <span class="pill">Flat Coverage</span><span class="pill">Man Coverage</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label" style="margin-bottom:1rem;">Coverage Calls</div>
+        <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;">
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-name" style="font-size:0.9rem;">White</div><div class="drill-desc">2 Low Corners / 2 Deep Safeties</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-name" style="font-size:0.9rem;">Red Flat</div><div class="drill-desc">2 Low Safeties / 2 Deep Corners</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-name" style="font-size:0.9rem;">Red Drop</div><div class="drill-desc">4 Deep Corners and Safeties</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-name" style="font-size:0.9rem;">Green</div><div class="drill-desc">Man Coverage</div></div>
+          <div class="drill-card" style="padding:0.9rem 1.1rem;"><div class="drill-name" style="font-size:0.9rem;">Nickel</div><div class="drill-desc">Nickel Package</div></div>
+        </div>
+        <div class="section-label" style="margin-bottom:1rem;">Blitz Calls</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <span class="pill">Saw (Sam/Will)</span><span class="pill">Law (Lynx/Will)</span>
+          <span class="pill">Slug (Sam/Lynx)</span><span class="pill">Real (Rush/Lynx)</span>
+          <span class="pill">Rush Bail</span><span class="pill">Saw Bail</span>
+          <span class="pill">Raven (Saw Show)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMATION CARDS -->
+    <div class="section-label" style="margin-bottom:0.5rem;">Base Formations</div>
+    <div class="section-title" style="font-size:2rem; margin-bottom:1.5rem;">Defensive Fronts</div>
+
+    <div class="day-grid">
+
+      <!-- PANTHER 1-3-3 -->
+      <div class="day-card" style="border-top-color:#C8992A;">
+        <div class="day-number" style="font-size:2.5rem;">1–3–3</div>
+        <div class="day-title">Panther</div>
+        <div style="font-size:0.82rem; color:rgba(251,245,232,0.55); line-height:1.6; margin-bottom:1rem;">Prevent-style formation using three deep safeties for strong coverage against deep passes. One rusher provides pressure while linebackers handle underneath.</div>
+
+        <div class="section-label" style="margin-bottom:0.5rem; font-size:0.7rem;">Assignments</div>
+        <ul class="day-focus-list" style="margin-bottom:1rem;">
+          <li><strong style="color:var(--gold-pale);">R (Rusher):</strong> Fast and relentless; disrupt QB timing</li>
+          <li><strong style="color:var(--gold-pale);">LB:</strong> Cover short zones and spy QB</li>
+          <li><strong style="color:var(--gold-pale);">S (Safeties):</strong> Divide field into thirds; no one gets behind them</li>
+        </ul>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <div class="section-label" style="font-size:0.65rem; margin-bottom:0.4rem;">Strengths</div>
+            <ul class="station-cues">
+              <li>Great against deep threats</li>
+              <li>Protects leads / end-of-half</li>
+              <li>Minimizes big plays</li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-label" style="font-size:0.65rem; margin-bottom:0.4rem; color:rgba(251,245,232,0.4);">Weaknesses</div>
+            <ul class="station-cues">
+              <li>Susceptible to screens</li>
+              <li>Light against the run</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-label" style="font-size:0.65rem; margin-bottom:0.5rem;">Run Fit Blitz Calls</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+          <span class="pill" style="font-size:0.65rem;">Saw</span><span class="pill" style="font-size:0.65rem;">Over</span><span class="pill" style="font-size:0.65rem;">Under</span><span class="pill" style="font-size:0.65rem;">Moose (Delayed)</span><span class="pill" style="font-size:0.65rem;">Wham</span><span class="pill" style="font-size:0.65rem;">Saw Bail</span>
+        </div>
+
+        <div style="margin-top:1rem; border-top:1px solid rgba(255,255,255,0.07); padding-top:1rem;">
+          <div class="section-label" style="font-size:0.65rem; margin-bottom:0.5rem;">Coverage Assignments</div>
+          <div style="font-size:0.78rem; color:rgba(251,245,232,0.5); line-height:1.8;">
+            <strong style="color:var(--gold-pale);">vs. 1×1:</strong> Corners — White Cap/Flat · Red Drop/Man Green<br>
+            <strong style="color:var(--gold-pale);">vs. Twins:</strong> Corners adjust to trips side; Middle Zone opens<br>
+            <strong style="color:var(--gold-pale);">LB Hook Curl:</strong> Flat/Low zone inside
+          </div>
+        </div>
+      </div>
+
+      <!-- STACK 2-2-3 -->
+      <div class="day-card" style="border-top-color:#C8992A;">
+        <div class="day-number" style="font-size:2.5rem;">2–2–3</div>
+        <div class="day-title">Stack</div>
+        <div style="font-size:0.82rem; color:rgba(251,245,232,0.55); line-height:1.6; margin-bottom:1rem;">Balanced zone defense ideal for stopping both run and pass. Two rushers apply pressure, three linebackers cover short/intermediate zones, two safeties protect deep field.</div>
+
+        <div class="section-label" style="margin-bottom:0.5rem; font-size:0.7rem;">Assignments</div>
+        <ul class="day-focus-list" style="margin-bottom:1rem;">
+          <li><strong style="color:var(--gold-pale);">R/S (Rushers):</strong> Penetrate line, contain edges, force quick throws</li>
+          <li><strong style="color:var(--gold-pale);">W (LB):</strong> Hook/curl or flat zones; communicate with safeties</li>
+          <li><strong style="color:var(--gold-pale);">F/L (Safeties):</strong> Cover deep halves; stay disciplined</li>
+        </ul>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <div class="section-label" style="font-size:0.65rem; margin-bottom:0.4rem;">Strengths</div>
+            <ul class="station-cues">
+              <li>Balanced pressure/coverage</li>
+              <li>Short and deep zones</li>
+              <li>Flexible vs. spread</li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-label" style="font-size:0.65rem; margin-bottom:0.4rem; color:rgba(251,245,232,0.4);">Weaknesses</div>
+            <ul class="station-cues">
+              <li>Quick sideline throws</li>
+              <li>Zone handoff communication</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-label" style="font-size:0.65rem; margin-bottom:0.5rem;">Run Fit Blitz Calls</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+          <span class="pill" style="font-size:0.65rem;">Lynx</span><span class="pill" style="font-size:0.65rem;">Lynx Twist</span><span class="pill" style="font-size:0.65rem;">Under</span><span class="pill" style="font-size:0.65rem;">Law</span><span class="pill" style="font-size:0.65rem;">Will</span>
+        </div>
+
+        <div style="margin-top:1rem; border-top:1px solid rgba(255,255,255,0.07); padding-top:1rem;">
+          <div class="section-label" style="font-size:0.65rem; margin-bottom:0.5rem;">Coverage Assignments</div>
+          <div style="font-size:0.78rem; color:rgba(251,245,232,0.5); line-height:1.8;">
+            <strong style="color:var(--gold-pale);">vs. 1×1:</strong> Corners — Flat/Low White · Cap/Deep White · Red Drop/Man Green<br>
+            <strong style="color:var(--gold-pale);">vs. Twins:</strong> Inside leverage adjustments; Middle zone covered by W<br>
+            <strong style="color:var(--gold-pale);">Pass Rush:</strong> R/S both rush on pass plays
+          </div>
+        </div>
+      </div>
+
+      <!-- LYNX 2-1-4 -->
+      <div class="day-card" style="border-top-color:#C8992A;">
+        <div class="day-number" style="font-size:2.5rem;">2–1–4</div>
+        <div class="day-title">Lynx</div>
+        <div style="font-size:0.82rem; color:rgba(251,245,232,0.55); line-height:1.6; margin-bottom:1rem;">Aggressive two-rusher front with a single LB and four deep defenders. Heavy coverage shell with pressure built in from both edges.</div>
+
+        <div class="section-label" style="margin-bottom:0.5rem; font-size:0.7rem;">Assignments</div>
+        <ul class="day-focus-list" style="margin-bottom:1rem;">
+          <li><strong style="color:var(--gold-pale);">R/S (Rushers):</strong> Penetrate line, contain edges, Pinch/Jet technique</li>
+          <li><strong style="color:var(--gold-pale);">LB:</strong> Cover short zones and spy QB</li>
+          <li><strong style="color:var(--gold-pale);">F/L (Safeties):</strong> Cover deep halves; four-across coverage shell</li>
+        </ul>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <div class="section-label" style="font-size:0.65rem; margin-bottom:0.4rem;">Strengths</div>
+            <ul class="station-cues">
+              <li>Balanced pressure/coverage</li>
+              <li>Four-deep coverage shell</li>
+              <li>Flexible vs. spread</li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-label" style="font-size:0.65rem; margin-bottom:0.4rem; color:rgba(251,245,232,0.4);">Weaknesses</div>
+            <ul class="station-cues">
+              <li>Quick sideline throws</li>
+              <li>Zone handoff communication</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; border-top:1px solid rgba(255,255,255,0.07); padding-top:1rem;">
+          <div class="section-label" style="font-size:0.65rem; margin-bottom:0.5rem;">Coverage Assignments</div>
+          <div style="font-size:0.78rem; color:rgba(251,245,232,0.5); line-height:1.8;">
+            <strong style="color:var(--gold-pale);">vs. 1×1:</strong> Corners — Flat/Low White · Cap/Deep White · Middle Zone<br>
+            <strong style="color:var(--gold-pale);">vs. Twins:</strong> A/B Gaps Pinch/Jet; Cap/Deep White adjustments both sides<br>
+            <strong style="color:var(--gold-pale);">Pass Rush:</strong> Both R/S Pinch/Jet on pass plays
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COVERAGE QUICK REFERENCE -->
+    <div style="margin-top:3rem;">
+      <div class="section-label" style="margin-bottom:1rem;">Coverage Quick Reference</div>
+      <div style="overflow-x:auto;">
+        <table class="prog-table">
+          <thead>
+            <tr>
+              <th>Coverage</th>
+              <th>Corner Assignment</th>
+              <th>Safety Assignment</th>
+              <th>Best Against</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="color:var(--gold); font-weight:700;">White</td><td>2 Low (Flat/Hook)</td><td>2 Deep (Cap/Deep Zone)</td><td>Deep shots, verticals</td></tr>
+            <tr><td style="color:#E05555; font-weight:700;">Red Flat</td><td>2 Deep (Deep 1/3)</td><td>2 Low (Flat/Outside Zone)</td><td>Sideline routes, out routes</td></tr>
+            <tr><td style="color:#CC4444; font-weight:700;">Red Drop</td><td>4 Deep (all drop)</td><td>4 Deep (all drop)</td><td>Prevent / end of half</td></tr>
+            <tr><td style="color:#55AA55; font-weight:700;">Green</td><td>Man coverage</td><td>Man coverage</td><td>When matchups favor defense</td></tr>
+            <tr><td style="color:rgba(251,245,232,0.6); font-weight:700;">Nickel</td><td>Nickel package</td><td>Nickel package</td><td>Pass-heavy situations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Dimond Lynx</div>
@@ -2091,10 +2305,20 @@
     <span class="pill">10 Passing Concepts</span>
     <span class="pill">6 Flag Pull Stations</span>
     <span class="pill">20+ Agility Drills</span>
+    <span class="pill">3 Defensive Fronts</span>
   </div>
 </footer>
 
 <script>
+  function showFmn(id, btn) {
+    document.querySelectorAll('.fmn-panel').forEach(p => p.style.display = 'none');
+    document.getElementById('fmn-panel-' + id).style.display = 'block';
+    document.querySelectorAll('#panel-playbook .btn').forEach(b => {
+      b.classList.remove('btn-solid');
+    });
+    btn.classList.add('btn-solid');
+  }
+
   function switchTab(tab, e) {
     if (e) e.preventDefault();
     // Hide all panels
